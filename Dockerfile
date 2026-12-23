@@ -24,11 +24,13 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Upgrade OS packages with known CVEs in the base image (openssl CVE-2026-14456,
-# zlib CVE-2026-85091). zlib is preinstalled, so `apk add` would not update it.
+# zlib CVE-2026-85091, busybox/busybox-binsh/ssl_client CVE-2026-140044,
+# CVE-2026-38754, CVE-2026-124747). These are preinstalled, so `apk add` would
+# not update them.
 # The standalone server starts with node directly and needs no install, so remove
 # npm/npx: project overrides do not patch its bundled dependencies (picomatch,
 # tar, brace-expansion, ip-address, sigstore, pacote).
-RUN apk upgrade --no-cache libcrypto3 libssl3 zlib \
+RUN apk upgrade --no-cache libcrypto3 libssl3 zlib busybox busybox-binsh ssl_client \
     && rm -rf /usr/local/lib/node_modules/npm \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx
 
